@@ -1,0 +1,57 @@
+SARDAR AUTOS PRO SUITE v2.0 ULTIMATE — CHANGE NOTES
+==================================================
+
+1) Dashboard
+- Customer Due (outstanding balances) card.
+- Stock Retail Value card for products with tracked stock.
+
+2) Vehicle & Oil Service
+- Existing vehicle ledger and combined sale/service flow retained.
+- Service due status checks both odometer and elapsed time.
+- Default elapsed-time interval is six months and can be changed in Settings.
+
+3) Complete Reports
+- Sales summary.
+- Daily cash closing by date.
+- Item-wise sales quantities and totals.
+- Vehicle/oil service history report.
+- Stock valuation based on current selling rate multiplied by tracked quantity.
+- Monthly comparison.
+- CSV export for Excel and print/save as PDF.
+
+4) Recycle Bin
+- Product, invoice, and service visit deletions are moved to a seven-day recycle bin.
+- Restore and permanent deletion actions.
+- Invoice restore includes linked vehicle service record where available.
+- Recycle bin is included in SQLite persistence and backup/restore.
+
+5) WhatsApp Reminder List
+- Lists DUE and DUE SOON vehicles.
+- Opens a prefilled WhatsApp chat on user action.
+- Avoids marking the same vehicle twice in one local day from this reminder list.
+- WhatsApp does not send messages automatically.
+
+6) Auto Backup
+- Existing daily/monthly scheduler and shutdown backup retained.
+- Recycle bin is included in snapshots.
+- Encrypted backup uses Windows safeStorage and may be tied to the Windows user/device.
+
+7) Security
+- Default PIN is 4132.
+- First v2.0 launch performs a one-time reset of the earlier PIN to 4132.
+- PIN can be changed in Settings and is encrypted using Windows safeStorage.
+
+8) Stock Handling
+- New v2.0 invoices deduct tracked stock.
+- Editing a v2.0 invoice reverses the previous adjustment before applying the updated items.
+- Deleting/restoring a v2.0 invoice returns/deducts stock respectively.
+- Older invoices without the stockAdjusted marker are not retroactively stock-adjusted.
+
+LIMITS
+- This is a Windows build source archive, not an already built EXE.
+- Full profit/loss reporting needs purchase-cost and expense records; those are not fabricated by this version.
+- Stock valuation shown is retail value, not purchase-cost valuation.
+- CSV is Excel-compatible; a native XLSX export is not included.
+- Staff user accounts and granular role permissions are not included in this update.
+- Full historical integer-paisa conversion is not complete or proven.
+- SQLite native module installation and Windows EXE build were not possible in this execution environment.

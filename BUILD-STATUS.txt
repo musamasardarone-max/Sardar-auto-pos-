@@ -1,0 +1,37 @@
+Sardar Autos Pro Suite v2.0.1 — Settings Refresh
+
+PASSED IN THIS WORK SESSION:
+- main.js, preload.js and embedded renderer JavaScript syntax checks.
+- Integer-paisa helper smoke test.
+- Feature smoke test source added for reports, recycle bin, reminders, PIN migration and stock movements.
+- Static HTML ID duplicate check: no duplicate IDs found.
+- Dashboard: customer due and stock retail value cards.
+- Settings redesigned with a dark category sidebar and responsive settings content panel.
+- Vehicle service time reminder choices: 3 months, 1 month, or 15 days; DUE SOON window scales with selected interval.
+- Complete reports: sales, daily cash closing, item-wise sales, vehicle/oil service, stock valuation and monthly comparison.
+- CSV export and print-to-PDF workflow.
+- 7-day recycle bin for products, invoices and service visits, with restore and permanent delete.
+- WhatsApp reminder list for DUE/DUE SOON, deduplicated per vehicle per day from the reminder list.
+- Automatic daily/monthly/shutdown encrypted backup flow includes recycle-bin records.
+- Default PIN migration to 4132 on first v2.0 launch; PIN change is available in Settings.
+- Tracked-stock deduction on new v2.0 sales; invoice edit/delete/restore handles stock adjustment while old invoices without stockAdjusted are not retroactively adjusted.
+- SQLite DATA_KEYS includes recycleBin; backup/restore and close-time flush include it.
+- Windows GitHub Actions workflow runs npm install, npm test, and electron-builder.
+
+NOT VERIFIED IN THIS ENVIRONMENT:
+- npm install timed out; better-sqlite3 is unavailable here, so SQLite smoke test could not run.
+- Full npm test suite therefore did not complete.
+- Windows NSIS installer / EXE was not built or runtime-tested here.
+- Visual verification on Windows and actual shop-data migration/restore not performed.
+- All historical financial paths are not yet proven to be integer-paisa based.
+- WhatsApp reminders open a prefilled WhatsApp chat; they are not sent automatically.
+- safeStorage encryption is Windows-user/device scoped, not a portable cross-PC password-based backup format.
+
+DEPLOYMENT WARNING:
+This is a feature-updated Windows build source package, not a verified EXE. Build on Windows with BUILD-WINDOWS.bat, require all tests to pass, then test install and restore using a COPY of the shop database before live use. Keep the previous release and separate backups.
+
+ADDITIONAL SCOPE LIMITS:
+- Native XLSX export is not included; CSV files open in Excel.
+- Profit/loss is not reported because historical purchase cost and expense ledgers are not sufficiently modeled.
+- Staff accounts and granular cashier/manager permissions are not implemented in this update.
+- Stock valuation is retail value based on selling rate, not cost valuation.

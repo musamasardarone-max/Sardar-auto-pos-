@@ -1,0 +1,60 @@
+{
+  "name": "sardar-autos-oil-store-pro-suite",
+  "version": "2.0.1",
+  "description": "Sardar Autos & Oil Store Pro Suite v2.0.1 Settings Refresh",
+  "main": "main.js",
+  "author": "Sardar Autos & Oil Store",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "postinstall": "electron-builder install-app-deps",
+    "check": "node scripts/check-source.js",
+    "test": "npm run check && node tests/money-smoke.js && node tests/feature-smoke.js && node tests/sqlite-smoke.js",
+    "build:windows": "npm test && electron-builder --win --x64 --publish never",
+    "check:syntax": "node scripts/check-source.js"
+  },
+  "devDependencies": {
+    "electron": "^38.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.sardarautos.oilstores.prosuite",
+    "productName": "Sardar Autos & Oil Store Pro Suite",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Sardar-Autos-Oil-Store-Pro-Suite-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sardar Autos & Oil Store Pro Suite",
+      "menuCategory": "Sardar Autos & Oil Store",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "@fortawesome/fontawesome-free": "^6.7.2"
+  }
+}
