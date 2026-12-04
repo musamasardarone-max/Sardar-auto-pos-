@@ -1,0 +1,37 @@
+
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build EXE
+        run: npm run build -- --publish never
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sardar-Autos-EXE
+          path: dist/*.exe
+          if-no-files-found: error
